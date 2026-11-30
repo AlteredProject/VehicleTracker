@@ -36,7 +36,7 @@ public class UserServiceTests {
 
     @AfterAll
     void shutdown() {
-        emf.close();
+
     }
 
     // === USER CREATION ===

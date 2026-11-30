@@ -46,7 +46,7 @@ public class VehicleServiceTests {
 
     @AfterAll
     void shutdown() {
-        emf.close();
+
     }
 
     // === VEHICLE CREATION ===

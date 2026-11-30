@@ -24,7 +24,7 @@ public class JWTServiceTests {
 
     @AfterAll
     void shutdown() {
-        emf.close();
+
     }
 
     @Test

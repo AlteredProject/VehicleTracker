@@ -50,7 +50,6 @@ public class StatisticsIntegrationTest {
     @AfterAll
     void shutdown() {
         app.stop();
-        emf.close();
     }
 
     @Test

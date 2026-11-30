@@ -46,7 +46,6 @@ public class MileageEntryHandlerTest {
     @AfterAll
     void shutdown() {
         app.stop();
-        emf.close();
     }
 
     @Test

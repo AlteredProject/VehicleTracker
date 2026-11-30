@@ -52,7 +52,6 @@ public class VehicleUpdateTest {
     @AfterAll
     void afterAll() {
         app.stop();
-        emf.close();
     }
 
     private Response updateVehicle(Map<String, Object> body, Long id) {

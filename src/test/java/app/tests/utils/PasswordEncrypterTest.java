@@ -22,7 +22,7 @@ public class PasswordEncrypterTest {
 
     @AfterAll
     void shutdown() {
-        emf.close();
+
     }
 
     @Test

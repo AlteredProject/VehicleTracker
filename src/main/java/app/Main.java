@@ -6,7 +6,7 @@ import app.daos.*;
 import jakarta.persistence.EntityManagerFactory;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
         EntityManagerFactory emf = HibernateConfig.getEntityManagerFactory();
 
         ApplicationConfig applicationConfig = new ApplicationConfig(emf);

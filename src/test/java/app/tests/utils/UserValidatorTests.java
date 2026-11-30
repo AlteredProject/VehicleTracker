@@ -32,7 +32,7 @@ public class UserValidatorTests {
 
     @AfterAll
     void shutdown() {
-        emf.close();
+
     }
     
     @Test

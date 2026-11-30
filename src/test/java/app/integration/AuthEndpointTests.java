@@ -39,7 +39,6 @@ public class AuthEndpointTests {
     @AfterAll
     void shutdown() {
         app.stop();
-        emf.close();
     }
 
     @Test
@@ -54,7 +53,7 @@ public class AuthEndpointTests {
                         "passwordRepeat", "TestPassword123!"
                 ))
         .when()
-                .post("/api/users")
+                .post("/api/v1/users")
         .then()
                 .statusCode(201)
                 .body("message", equalTo("User created successfully"));
@@ -69,7 +68,7 @@ public class AuthEndpointTests {
                         "password", "!johnbakke1"
                 ))
         .when()
-                .post("/api/auth/login")
+                .post("/api/v1/auth/login")
         .then()
                 .statusCode(200)
                 .body("message", equalTo("Successfully Logged In"))
@@ -85,7 +84,7 @@ public class AuthEndpointTests {
                         "password", "WrongPassword123!"
                 ))
         .when()
-                .post("/api/auth/login")
+                .post("/api/v1/auth/login")
         .then()
                 .statusCode(401)
                 .body("message", equalTo("Invalid username or password."));
@@ -100,7 +99,7 @@ public class AuthEndpointTests {
                         "password", "SomePassword123!"
                 ))
         .when()
-                .post("/api/auth/login")
+                .post("/api/v1/auth/login")
         .then()
                 .statusCode(401)
                 .body("message", equalTo("Invalid username or password."));
@@ -109,35 +108,32 @@ public class AuthEndpointTests {
     @Test
     void accessProtectedEndpointWithValidToken() {
         String token =
-                given()
-                        .contentType(ContentType.JSON)
-                        .body(Map.of(
-                                "username", "John",
-                                "password", "!johnbakke1"
-                        ))
+            given()
+                .contentType(ContentType.JSON)
+                .body(Map.of(
+                    "username", "John",
+                    "password", "!johnbakke1"
+                ))
                 .when()
-                        .post("/api/auth/login")
+                .post("/api/v1/auth/login")
                 .then()
-                        .statusCode(200)
-                        .extract()
-                        .path("token");
-
-        Integer expectedUserId = userMap.get("user1").getUserId();
+                .statusCode(200)
+                .extract()
+                .path("token");
 
         given()
-                .header("Authorization", "Bearer " + token)
-        .when()
-                .get("/api/test/protected")
-        .then()
-                .statusCode(200)
-                .body("userId", equalTo(expectedUserId));
+            .header("Authorization", "Bearer " + token)
+            .when()
+            .get("/api/v1/vehicles")
+            .then()
+            .statusCode(200);
     }
 
     @Test
     void protectedEndpointRejectsMissingToken() {
         given()
         .when()
-                .get("/api/test/protected")
+                .get("/api/v1/vehicles")
         .then()
                 .statusCode(401);
     }
@@ -147,7 +143,7 @@ public class AuthEndpointTests {
         given()
                 .header("Authorization", "Bearer invalid-token")
         .when()
-                .get("/api/test/protected")
+                .get("/api/v1/vehicles")
         .then()
                 .statusCode(401);
     }

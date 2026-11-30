@@ -1,11 +1,11 @@
-# Start with Amazon Corretto 17 Alpine base image
+# Start with Eclipse Temurin 25 JDK Alpine base image
 FROM eclipse-temurin:25-jdk-alpine
 
 # Install curl on Alpine
 RUN apk update && apk add --no-cache curl
 
-# Copy the jar file into the image
-COPY target/app.jar /app.jar
+# Copy the JAR file into the image
+COPY target/vehicleTracker.jar /app.jar
 
 # Expose the port your app runs on
 EXPOSE 7070

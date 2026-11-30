@@ -49,7 +49,6 @@ public class MaintenanceEntryHandlerTest {
     @AfterAll
     void shutdown() {
         app.stop();
-        emf.close();
     }
 
     @Test
