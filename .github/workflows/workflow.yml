@@ -28,7 +28,7 @@ jobs:
       - name: Build with Maven
         run: mvn --batch-mode clean verify
         env:
-          JWT_SECRET: Y2hhbmdlLXRoaXMtdG8tYS1yZWFsLXNlY3JldA==
+          JWT_SECRET: Y2hhbmdlLXRoaXMtdG8tYS1yZWFsLXNlY3JldC0xMjM0NQ==
 
       - name: Login to Docker Hub
         if: github.event_name == 'push'
