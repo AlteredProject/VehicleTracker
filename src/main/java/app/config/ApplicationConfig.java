@@ -77,35 +77,44 @@ public class ApplicationConfig implements EndpointGroup {
             config.showJavalinBanner = false;
             config.jsonMapper(new JavalinJackson().updateMapper(mapper -> mapper.registerModule(new JavaTimeModule())));
             config.router.apiBuilder(this);
-        });
+            config.bundledPlugins.enableCors(cors ->
+                cors.addRule(rule -> {
+                    rule.allowHost(
+                        "http://localhost:5173",
+                        "https://vehicletracker.alteredproject.dk"
+                    );
+                })
+            );
+            config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
+    });
 
-        app.before("/api/v1/vehicles", jwtMiddleware.authenticate());
-        app.before("/api/v1/vehicles/*", jwtMiddleware.authenticate());
+        app.before("/api/v1/vehicles",jwtMiddleware.authenticate());
+        app.before("/api/v1/vehicles/*",jwtMiddleware.authenticate());
 
-        setupExceptions(app);
+    setupExceptions(app);
 
         app.start(port);
 
         return app;
-    }
+}
 
-    public void stop(Javalin app) {
-        app.stop();
-    }
+public void stop(Javalin app) {
+    app.stop();
+}
 
-    private static void setupExceptions(Javalin app) {
-        app.exception(ApiException.class, (e, ctx) -> ctx.status(e.getStatus()).json(Map.of("message", e.getMessage())));
+private static void setupExceptions(Javalin app) {
+    app.exception(ApiException.class, (e, ctx) -> ctx.status(e.getStatus()).json(Map.of("message", e.getMessage())));
 
-        app.exception(BadRequestException.class, (e, ctx) -> ctx.status(HttpStatus.BAD_REQUEST).json(Map.of("message", e.getMessage())));
+    app.exception(BadRequestException.class, (e, ctx) -> ctx.status(HttpStatus.BAD_REQUEST).json(Map.of("message", e.getMessage())));
 
-        app.exception(ConflictException.class, (e, ctx) -> ctx.status(HttpStatus.CONFLICT).json(Map.of("message", e.getMessage())));
+    app.exception(ConflictException.class, (e, ctx) -> ctx.status(HttpStatus.CONFLICT).json(Map.of("message", e.getMessage())));
 
-        app.exception(DatabaseException.class, (e, ctx) -> ctx.status(HttpStatus.INTERNAL_SERVER_ERROR).json(Map.of("message", "A database error occurred")));
+    app.exception(DatabaseException.class, (e, ctx) -> ctx.status(HttpStatus.INTERNAL_SERVER_ERROR).json(Map.of("message", "A database error occurred")));
 
-        app.exception(EntityNotFoundException.class, (e, ctx) -> ctx.status(HttpStatus.NOT_FOUND).json(Map.of("message", e.getMessage())));
+    app.exception(EntityNotFoundException.class, (e, ctx) -> ctx.status(HttpStatus.NOT_FOUND).json(Map.of("message", e.getMessage())));
 
-        app.exception(MotorAPIException.class, (e, ctx) -> ctx.status(502).json(Map.of("message", "Vehicle lookup service is temporarily unavailable")));
+    app.exception(MotorAPIException.class, (e, ctx) -> ctx.status(502).json(Map.of("message", "Vehicle lookup service is temporarily unavailable")));
 
-        app.exception(Exception.class, (e, ctx) -> ctx.status(HttpStatus.INTERNAL_SERVER_ERROR).json(Map.of("message", "An unexpected error occurred")));
-    }
+    app.exception(Exception.class, (e, ctx) -> ctx.status(HttpStatus.INTERNAL_SERVER_ERROR).json(Map.of("message", "An unexpected error occurred")));
+}
 }
