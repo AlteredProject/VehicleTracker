@@ -1,11 +1,11 @@
-package app.dtos.statistics;
+    package app.dtos.statistics;
 
-import java.util.List;
+    import java.util.List;
 
-public record MileageStatisticsDTO(
-        double currentMileage,
-        Double totalDistance,
-        Double averageDailyDistance,
-        Double averageMonthlyDistance,
-        List<MileageDataPointDTO> dataPoints
-) {}
+    public record MileageStatisticsDTO(
+            double currentMileage,
+            Double totalDistance,
+            Double averageDailyDistance,
+            Double averageMonthlyDistance,
+            List<MileageDataPointDTO> dataPoints
+    ) {}
