@@ -26,7 +26,18 @@ public class VehicleHandler {
 
         List<Vehicle> vehiclesList = vehicleService.getAllVehiclesFromUser(userId);
 
-        ctx.status(HttpStatus.OK).json(vehiclesList);
+        List<VehicleSummaryDTO> result = vehiclesList.stream()
+            .map(v -> new VehicleSummaryDTO(
+                v.getVehicleId(),
+                v.getRegistrationNumber(),
+                v.getMake(),
+                v.getModel(),
+                v.getModelYear(),
+                v.getType()
+            ))
+            .toList();
+
+        ctx.status(HttpStatus.OK).json(result);
     }
 
     public void addVehicle(Context ctx) {
@@ -64,7 +75,25 @@ public class VehicleHandler {
             return;
         }
 
-        ctx.json(vehicle);
+        VehicleSummaryDTO vehicleDTO = new VehicleSummaryDTO(
+            vehicle.getVehicleId(),
+            vehicle.getRegistrationNumber(),
+            vehicle.getStatus(),
+            vehicle.getVin(),
+            vehicle.getType(),
+            vehicle.getMake(),
+            vehicle.getModel(),
+            vehicle.getVariant(),
+            vehicle.getChassisType(),
+            vehicle.getModelYear(),
+            vehicle.getColor(),
+            vehicle.getFuelType(),
+            vehicle.getEngineVolume(),
+            vehicle.getEnginePower(),
+            vehicle.getMileage()
+        );
+
+        ctx.json(vehicleDTO);
     }
 
     public void lookupVehicle(Context ctx) {
