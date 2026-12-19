@@ -2,6 +2,7 @@ package app.security;
 
 import app.services.JWTService;
 import io.javalin.http.Handler;
+import io.javalin.http.HandlerType;
 import io.jsonwebtoken.JwtException;
 
 import java.util.Map;
@@ -15,8 +16,12 @@ public class JWTMiddleware {
 
     public Handler authenticate() {
         return ctx -> {
-            String header = ctx.header("Authorization");
 
+            if(ctx.method() == HandlerType.OPTIONS) {
+                return;
+            }
+
+            String header = ctx.header("Authorization");
 
             if(header == null || !header.startsWith("Bearer ")) {
                 ctx.status(401).json(Map.of("message", "Missing or invalid token"));
