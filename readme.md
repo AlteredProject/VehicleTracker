@@ -6,9 +6,10 @@ Users can record fuel purchases, maintenance, and mileage readings, as well as r
 
 ### Links:
 - **Base URL (local):** `http://localhost:7070/api/v1`
-- **Deployed URL:** `http://alteredproject.vehicletracker.dk/api/v1`
+- **Deployed Backend URL:** `http://api.vehicletracker.dk`
 - **Source code repository:** `https://github.com/AlteredProject/VehicleTracker`
-- **Portfolio website:** `https://alteredproject.dk`
+- 
+- **frontend website URL:** `https://vehicletracker.alteredproject.dk`
 
 # Architecture
 VehicleTracker is built with multiple backend layers:
